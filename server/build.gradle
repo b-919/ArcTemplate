@@ -1,0 +1,52 @@
+plugins {
+    id 'application'
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.release = 17
+}
+
+application {
+    mainClass = 'com.example.arctemplate.server.ServerLauncher'
+    applicationName = "${rootProject.appName}-server"
+}
+
+dependencies {
+    // Shared game logic lives in :core. Avoid touching graphics/audio classes from the server.
+    implementation project(':core')
+    // Headless backend: mock graphics/input/audio, no window or native libraries needed.
+    implementation "com.github.Anuken.Arc:backend-headless:$arcVersion"
+}
+
+tasks.named('run') {
+    workingDir = rootProject.file('assets')
+    standardInput = System.in
+}
+
+// Self-contained runnable jar: java -jar server/build/libs/<appName>-server.jar [--ticks N]
+tasks.register('dist', Jar) {
+    group = 'distribution'
+    description = 'Builds a self-contained runnable headless server jar.'
+    archiveFileName = "${rootProject.appName}-server.jar"
+    destinationDirectory = layout.buildDirectory.dir('libs')
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    dependsOn configurations.runtimeClasspath
+
+    manifest {
+        attributes 'Main-Class': application.mainClass.get()
+    }
+
+    from sourceSets.main.output
+    from { configurations.runtimeClasspath.collect { it.isDirectory() ? it : zipTree(it) } }
+    from(rootProject.file('assets')) {
+        exclude 'README.md'
+        exclude 'icon.png'
+    }
+
+    exclude 'META-INF/*.SF', 'META-INF/*.DSA', 'META-INF/*.RSA'
+}

@@ -1,0 +1,27 @@
+plugins {
+    id 'java-library'
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.release = 17
+}
+
+dependencies {
+    // Core Arc API globals (Core), 2D drawing, Scene2D, assets, audio, math and collections.
+    api "com.github.Anuken.Arc:arc-core:$arcVersion"
+
+    // Optional Arc extensions (https://github.com/Anuken/Arc/tree/master/extensions).
+    // Uncomment the ones you need; add the matching natives in desktop/ and android/.
+    // api "com.github.Anuken.Arc:freetype:$arcVersion"   // runtime TTF font generation
+    // api "com.github.Anuken.Arc:g3d:$arcVersion"        // 3D math, cameras and batch helpers
+    // api "com.github.Anuken.Arc:tiled:$arcVersion"      // Tiled TMX map loader
+    // api "com.github.Anuken.Arc:arcnet:$arcVersion"     // KryoNet-based networking
+    // api "com.github.Anuken.Arc:fx:$arcVersion"         // post-processing filters
+    // api "com.github.Anuken.Arc:flabel:$arcVersion"     // formatted text labels
+    // api "com.github.Anuken.Arc:profiling:$arcVersion"  // OpenGL profiler
+}

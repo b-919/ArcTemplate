@@ -1,0 +1,61 @@
+plugins {
+    id 'application'
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.release = 17
+}
+
+application {
+    mainClass = 'com.example.arctemplate.desktop.DesktopLauncher'
+    applicationName = rootProject.appName
+}
+
+dependencies {
+    implementation project(':core')
+
+    // Desktop backend: SDL2 window, input and OpenGL context.
+    // Replace with backend-sdl3 for using SDL3 backend.
+    implementation "com.github.Anuken.Arc:backend-sdl:$arcVersion"
+    // Native Arc audio library for Windows, Linux and macOS.
+    implementation "com.github.Anuken.Arc:natives-desktop:$arcVersion"
+
+    // Optional desktop-only modules (uncomment together with the matching core line):
+    // implementation "com.github.Anuken.Arc:freetype:$arcVersion"
+    // implementation "com.github.Anuken.Arc:natives-freetype-desktop:$arcVersion"
+    // implementation "com.github.Anuken.Arc:filedialogs:$arcVersion"
+    // implementation "com.github.Anuken.Arc:natives-filedialogs:$arcVersion"
+}
+
+tasks.named('run') {
+    // Internal files (such as "icon.png") are resolved relative to this folder.
+    workingDir = rootProject.file('assets')
+}
+
+// Self-contained runnable jar: java -jar desktop/build/libs/<appName>.jar
+tasks.register('dist', Jar) {
+    group = 'distribution'
+    description = 'Builds a self-contained runnable desktop jar.'
+    archiveFileName = "${rootProject.appName}.jar"
+    destinationDirectory = layout.buildDirectory.dir('libs')
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    dependsOn configurations.runtimeClasspath
+
+    manifest {
+        attributes 'Main-Class': application.mainClass.get()
+    }
+
+    from sourceSets.main.output
+    from { configurations.runtimeClasspath.collect { it.isDirectory() ? it : zipTree(it) } }
+    // Pack assets at the jar root so Core.files.internal(...) finds them from any working directory.
+    from(rootProject.file('assets')) {
+        exclude 'README.md'
+    }
+
+    exclude 'META-INF/*.SF', 'META-INF/*.DSA', 'META-INF/*.RSA'
+}

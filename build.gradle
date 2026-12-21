@@ -1,0 +1,16 @@
+plugins {
+    id 'base'
+    //declared here once so every module can apply it without repeating the version.
+    id 'com.android.application' version '8.12.0' apply false
+}
+
+allprojects {
+    group = 'com.example.arctemplate'
+    version = projectVersion
+}
+
+subprojects {
+    tasks.withType(JavaCompile).configureEach {
+        options.encoding = 'UTF-8'
+    }
+}

@@ -1,0 +1,38 @@
+## Gradle
+.gradle/
+build/
+/*/build/
+gradle-app.setting
+
+## Java
+*.class
+hs_err_pid*
+.attach_pid*
+
+## Android
+/android/libs/
+/android/gen/
+/android/out/
+local.properties
+*.jks
+*.keystore
+
+## IDE
+.idea/
+*.ipr
+*.iws
+*.iml
+.classpath
+.project
+.settings/
+.metadata/
+/bin/
+
+## OS
+.DS_Store
+Thumbs.db
+
+## Misc
+*.log
+*.tmp
+*~

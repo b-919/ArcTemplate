@@ -1,0 +1,91 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace = 'com.example.arctemplate'
+    compileSdk = 36
+
+    defaultConfig {
+        applicationId = 'com.example.arctemplate'
+        minSdk = 21
+        targetSdk = 36
+        versionCode = 1
+        versionName = rootProject.projectVersion
+    }
+
+    sourceSets {
+        main {
+            manifest.srcFile 'AndroidManifest.xml'
+            java.srcDirs = ['src/main/java']
+            res.srcDirs = ['res']
+            // Share the root assets folder with the desktop/server modules.
+            assets.srcDirs = [rootProject.file('assets').path]
+            // Filled by copyAndroidNatives from the JitPack native jars.
+            jniLibs.srcDirs = ['libs']
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+
+    packaging {
+        resources {
+            excludes += ['META-INF/robovm/ios/robovm.xml']
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled = false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+}
+
+configurations {
+    // Native .so files shipped by Arc; extracted into libs/<abi>/ below.
+    natives
+}
+
+dependencies {
+    implementation project(':core')
+    implementation "com.github.Anuken.Arc:backend-android:$arcVersion"
+
+    natives "com.github.Anuken.Arc:natives-android:$arcVersion"
+    // Uncomment together with the freetype entries in core/desktop when generating TTF fonts at runtime:
+    // natives "com.github.Anuken.Arc:natives-freetype-android:$arcVersion"
+}
+
+def nativeLibsDir = layout.projectDirectory.dir('libs')
+
+tasks.register('copyAndroidNatives') {
+    group = 'android'
+    description = 'Extracts Arc native libraries from the JitPack jars into android/libs.'
+
+    inputs.files(configurations.natives)
+    outputs.dir(nativeLibsDir)
+
+    doLast {
+        def outDir = nativeLibsDir.asFile
+        delete outDir
+        outDir.mkdirs()
+
+        configurations.natives.files.each { jar ->
+            copy {
+                from zipTree(jar)
+                into outDir
+                include '**/*.so'
+                exclude 'META-INF/**'
+                includeEmptyDirs = false
+            }
+        }
+    }
+}
+
+// Make sure the native libraries exist before AGP merges jniLibs into the APK.
+tasks.matching { it.name == 'preBuild' }.configureEach {
+    dependsOn tasks.named('copyAndroidNatives')
+}

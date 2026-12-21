@@ -1,0 +1,21 @@
+pluginManagement {
+    repositories {
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        google()
+        mavenCentral()
+        // Arc is published through JitPack: https://jitpack.io/#Anuken/Arc
+        maven { url = uri("https://jitpack.io") }
+    }
+}
+
+rootProject.name = 'ArcTemplate'
+
+include 'core', 'desktop', 'server', 'android'
