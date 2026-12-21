@@ -56,9 +56,9 @@ gradlew.bat :android:assembleDebug
 
 `.github/workflows/build.yml` builds three separate artifacts on push/PR/manual run:
 
-- `ArcTemplate-desktop-jar` — `desktop/build/libs/ArcTemplate.jar`
-- `ArcTemplate-server-jar` — `server/build/libs/ArcTemplate-server.jar`
-- `ArcTemplate-android-debug-apk` — `android/build/outputs/apk/debug/android-debug.apk`
+- `ArcTemplate.jar` — `desktop/build/libs/ArcTemplate.jar`
+- `ArcTemplate-server.jar` — `server/build/libs/ArcTemplate-server.jar`
+- `android-debug.apk` — `android/build/outputs/apk/debug/android-debug.apk`
 
 Each artifact contains one file. GitHub always wraps artifact downloads in a zip.
 
