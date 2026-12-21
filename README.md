@@ -77,3 +77,56 @@ I have found no Libraries made in Arc XD.
 - Public Arc artifacts on JitPack use the group `com.github.Anuken.Arc` and the repository's module names as artifact IDs (`arc-core`, `backend-sdl`, `backend-headless`, `backend-android`, `natives-desktop`, `natives-android`, `freetype`, `g3d`, …).
 - Arc is licensed under Apache-2.0. See the [Arc README](https://github.com/Anuken/Arc) for its current feature list and caveats.
 - What else can I add here?.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+yes idc
+<img width="1087" height="192" alt="whodecidedthat" src="https://github.com/user-attachments/assets/953cb87e-fe8f-401c-858d-508a4146a58d" />
